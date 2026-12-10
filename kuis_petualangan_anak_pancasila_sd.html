@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kuis Petualangan Anak Pancasila</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap');
+    :root{
+      --ink:#3e4a3c;--muted:#788574;--cream:#fffaf0;--paper:#fffefa;
+      --green:#6eaa78;--green-dark:#477d55;--yellow:#f4cf69;--orange:#efaa72;
+      --pink:#f2c4c4;--blue:#b9d9e8;--line:#e9e5d7;--shadow:0 12px 30px rgba(74,91,65,.11)
+    }
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;padding:24px 15px 38px;color:var(--ink);font-family:'Nunito',sans-serif;
+      background:radial-gradient(circle at 8% 12%,#f9dfdc 0 78px,transparent 79px),radial-gradient(circle at 94% 30%,#e2f0dc 0 95px,transparent 96px),radial-gradient(circle at 7% 88%,#dcecf4 0 85px,transparent 86px),var(--cream)}
+    button{font:inherit}.page{width:min(760px,100%);margin:auto}
+    .topline{display:flex;justify-content:center;align-items:center;gap:9px;margin:0 0 13px;color:#75836e;font-size:.76rem;font-weight:1000;letter-spacing:1.1px;text-transform:uppercase}
+    .topline span{color:#e7a94f}
+    .hero{position:relative;overflow:hidden;text-align:center;padding:26px 18px 23px;border:2px solid #fff;background:linear-gradient(135deg,#fffefa 0%,#fff6df 100%);border-radius:30px;box-shadow:var(--shadow)}
+    .hero:before,.hero:after{content:'✦';position:absolute;color:#edc96e;font-size:2rem;opacity:.75}.hero:before{left:22px;top:25px}.hero:after{right:24px;bottom:25px}
+    .flags{font-size:1.45rem;letter-spacing:7px;margin-bottom:7px}
+    h1,h2,h3,p{margin-top:0}h1{font-family:'Baloo 2',cursive;font-size:clamp(2.15rem,7vw,3.35rem);line-height:1.02;margin:0;color:#466b4b;text-shadow:2px 2px 0 #e7f0d9}
+    .subtitle{margin:8px 0 0;color:#98734d;font-size:1rem;font-weight:900}.hero-art{font-size:2.1rem;margin:13px 0 3px;letter-spacing:5px}
+    .tag{display:inline-block;margin-top:10px;padding:7px 15px;border-radius:999px;background:#e8f2df;color:#47764f;font-size:.8rem;font-weight:1000;border:1px solid #d4e6ca}
+    .panel{margin-top:18px;padding:clamp(19px,4vw,31px);border:2px solid #fff;background:rgba(255,254,250,.96);border-radius:26px;box-shadow:var(--shadow)}
+    .welcome,.result{text-align:center}.welcome h2,.result h2{font-family:'Baloo 2',cursive;font-size:clamp(1.7rem,5vw,2.2rem);margin-bottom:5px;color:#527b57}
+    .welcome p{max-width:520px;margin:0 auto 19px;color:var(--muted);line-height:1.7;font-weight:700}
+    .rules{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 25px}
+    .rule{padding:13px 8px;border:1px solid #e9e8d8;border-radius:18px;background:#f7f8eb;color:#60745c;font-size:.83rem;font-weight:1000}
+    .rule:nth-child(2){background:#fff4df;border-color:#f1e4c7}.rule:nth-child(3){background:#fff0ef;border-color:#f1dddd}.rule b{display:block;font-size:1.65rem;margin-bottom:3px}
+    .primary,.secondary{border:0;border-radius:16px;padding:13px 23px;font-weight:1000;cursor:pointer;transition:transform .16s,box-shadow .16s,filter .16s}
+    .primary{background:linear-gradient(180deg,#79b783,#5d9b69);color:white;box-shadow:0 5px 0 #477e53,0 8px 16px rgba(74,125,83,.16)}
+    .primary:hover{transform:translateY(-2px);filter:brightness(1.04)}.primary:active{transform:translateY(3px);box-shadow:0 2px 0 #477e53}
+    .secondary{background:#f5edda;color:#725d3d;border:1px solid #eadfbe}.hidden{display:none!important}
+    .quiz-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:13px}.counter{font-weight:1000;color:#63785e;font-size:.95rem}
+    .score-pill{background:#fff3d5;color:#96702d;padding:8px 13px;border-radius:999px;font-size:.85rem;font-weight:1000;border:1px solid #f0e1b9}
+    .progress-track{height:12px;background:#edf0e5;border-radius:99px;overflow:hidden;margin-bottom:23px}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#f2cb68,#85b982);border-radius:99px;transition:width .35s}
+    .category{display:inline-block;margin-bottom:12px;padding:7px 12px;border-radius:999px;background:#eaf2e3;color:#567b51;font-size:.75rem;font-weight:1000;letter-spacing:.5px;text-transform:uppercase}
+    .question{margin:0 0 19px;color:#405e43;font-family:'Baloo 2',cursive;font-size:clamp(1.45rem,4vw,1.95rem);line-height:1.22}
+    .answers{display:grid;gap:11px}.answer{display:flex;align-items:center;gap:12px;width:100%;padding:13px 15px;text-align:left;border:2px solid #e8e8dc;border-radius:17px;background:#fff;color:#465442;font-weight:900;cursor:pointer;transition:.16s}
+    .answer:hover:not(:disabled){transform:translateY(-2px);border-color:#d9bd70;background:#fffaf0;box-shadow:0 5px 12px rgba(90,105,74,.08)}
+    .letter{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border-radius:11px;background:#f2f0e4;color:#6b765e;font-weight:1000}
+    .answer.correct{border-color:#80b887;background:#eff8ed}.answer.correct .letter{background:#69a875;color:#fff}.answer.wrong{border-color:#e19a92;background:#fff1ef}.answer.wrong .letter{background:#d97d73;color:#fff}.answer:disabled{cursor:default}
+    .feedback{margin-top:16px;padding:14px 16px;border-radius:16px;line-height:1.55;font-weight:900}.feedback.good{background:#edf7eb;color:#3e7548;border:1px solid #cce4c9}.feedback.bad{background:#fff0ed;color:#99534c;border:1px solid #f0d0ca}.feedback small{display:block;margin-top:4px;font-weight:700}
+    .next-row{display:flex;justify-content:flex-end;margin-top:18px}.medal{font-size:4.2rem;margin:4px 0 0}.final-score{margin:12px 0;color:#d09b36;font-family:'Baloo 2',cursive;font-size:3.7rem;line-height:1}
+    .result-message{color:var(--muted);font-weight:800;line-height:1.6}.result-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+    .review{text-align:left;margin-top:22px;padding-top:18px;border-top:2px dashed #e8e4d6}.review h3{margin-bottom:10px;color:#557650;font-family:'Baloo 2',cursive;font-size:1.4rem}.review-item{padding:11px 0;border-bottom:1px solid #f0eee5;font-size:.91rem;line-height:1.5}.review-item strong{display:block;margin-bottom:3px}
+    footer{margin:18px 0 0;text-align:center;color:#89947f;font-size:.8rem;font-weight:900}
+    @media(max-width:520px){body{padding:14px 10px 28px}.hero{padding:23px 12px 19px;border-radius:23px}.hero:before{left:10px;top:12px}.hero:after{right:10px;bottom:12px}.panel{border-radius:21px;padding:18px 15px}.rules{gap:7px}.rule{padding:11px 5px;font-size:.72rem}.answer{padding:11px 12px}.quiz-head{align-items:flex-start}.counter{padding-top:7px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topline"><span>★</span> Belajar • Bermain • Berbuat Baik <span>★</span></div>
+
+    <header class="hero">
+      <div class="flags">🇮🇩 ⭐ 🇮🇩</div>
+      <h1>Kuis Petualangan<br>Anak Pancasila!</h1>
+      <p class="subtitle">Panduan Pahlawan Sehari-hari</p>
+      <div class="hero-art" aria-hidden="true">🌳 🤝 🕊️ ⚖️</div>
+      <span class="tag">10 Pertanyaan Seru</span>
+    </header>
+
+    <section id="welcome" class="panel welcome">
+      <h2>Halo, Sahabat Pancasila! 👋</h2>
+      <p>Ayo bertualang mengenal Pancasila! Jawab pertanyaannya, kumpulkan bintang, dan tunjukkan sikap baik dalam kehidupan sehari-hari. Kamu pasti bisa!</p>
+      <div class="rules">
+        <div class="rule"><b>📝</b>10 soal</div>
+        <div class="rule"><b>⭐</b>Skor otomatis</div>
+        <div class="rule"><b>🎉</b>Hasil akhir</div>
+      </div>
+      <button class="primary" id="startBtn">Mulai Kuis 🚀</button>
+    </section>
+
+    <section id="quiz" class="panel hidden" aria-live="polite">
+      <div class="quiz-head">
+        <div class="counter" id="counter">Soal 1 dari 10</div>
+        <div class="score-pill">⭐ Skor: <span id="score">0</span></div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+      <div class="category" id="category">Mengenal Pancasila</div>
+      <h2 class="question" id="question"></h2>
+      <div class="answers" id="answers"></div>
+      <div id="feedback" class="feedback hidden" role="status"></div>
+      <div class="next-row">
+        <button class="primary hidden" id="nextBtn">Soal Berikutnya →</button>
+      </div>
+    </section>
+
+    <section id="result" class="panel result hidden">
+      <div class="medal" id="medal">🏆</div>
+      <h2>Kuis Selesai!</h2>
+      <p class="result-message" id="resultMessage"></p>
+      <div class="final-score"><span id="finalScore">0</span><span style="font-size:1.35rem;color:#8b7665"> / 100</span></div>
+      <p class="result-message">Kamu menjawab benar <strong id="correctCount">0</strong> dari 10 soal.</p>
+      <div class="result-actions">
+        <button class="primary" id="restartBtn">Main Lagi ↻</button>
+        <button class="secondary" id="reviewBtn">Lihat Pembahasan</button>
+      </div>
+      <div class="review hidden" id="review">
+        <h3>📚 Yuk, ingat kembali!</h3>
+        <div id="reviewList"></div>
+      </div>
+    </section>
+    <footer>Berbeda-beda tetapi tetap satu. Yuk, jadi anak yang baik, rukun, dan suka menolong! ❤️</footer>
+  </main>
+
+  <script>
+    const questions = [
+      {
+        category: "Mengenal Pancasila",
+        q: "Pancasila terdiri dari berapa sila?",
+        options: ["3 sila", "4 sila", "5 sila", "6 sila"],
+        answer: 2,
+        explanation: "Pancasila terdiri dari lima sila yang menjadi dasar negara dan pedoman hidup bangsa Indonesia."
+      },
+      {
+        category: "Sila Pertama",
+        q: "Apa lambang sila pertama Pancasila?",
+        options: ["Pohon beringin", "Rantai", "Bintang", "Kepala banteng"],
+        answer: 2,
+        explanation: "Sila pertama, Ketuhanan Yang Maha Esa, dilambangkan dengan bintang."
+      },
+      {
+        category: "Sila Pertama",
+        q: "Ketika teman sedang beribadah, sikap kita sebaiknya ...",
+        options: ["Mengganggunya", "Menertawakannya", "Mengajaknya bermain", "Menghormati dan tidak mengganggunya"],
+        answer: 3,
+        explanation: "Menghormati teman yang sedang beribadah merupakan contoh pengamalan sila pertama."
+      },
+      {
+        category: "Sila Kedua",
+        q: "Menolong teman yang sedang kesulitan merupakan contoh pengamalan sila ke ...",
+        options: ["Satu", "Dua", "Tiga", "Empat"],
+        answer: 1,
+        explanation: "Peduli dan suka menolong merupakan contoh nilai kemanusiaan pada sila kedua."
+      },
+      {
+        category: "Sila Ketiga",
+        q: "Apa makna sila ketiga Pancasila?",
+        options: ["Mengutamakan diri sendiri", "Menjaga persatuan meskipun memiliki banyak perbedaan", "Memaksakan pendapat", "Membagi tugas dengan pilih kasih"],
+        answer: 1,
+        explanation: "Sila ketiga mengajarkan kita menjaga persatuan walaupun memiliki perbedaan."
+      },
+      {
+        category: "Sila Ketiga",
+        q: "Ada teman baru dari daerah berbeda. Apa yang sebaiknya kamu lakukan?",
+        options: ["Ikut menjauhinya", "Mengejeknya", "Mengajaknya bermain bersama", "Membiarkannya sendirian"],
+        answer: 2,
+        explanation: "Ajak teman baru bermain bersama. Kita harus berteman tanpa membeda-bedakan."
+      },
+      {
+        category: "Sila Keempat",
+        q: "Apa lambang sila keempat Pancasila?",
+        options: ["Bintang", "Padi dan kapas", "Pohon beringin", "Kepala banteng"],
+        answer: 3,
+        explanation: "Sila keempat dilambangkan dengan kepala banteng dan mengajarkan musyawarah."
+      },
+      {
+        category: "Sila Keempat",
+        q: "Saat berdiskusi memilih ketua kelas, sikap yang tepat adalah ...",
+        options: ["Memaksakan pendapat sendiri", "Mendengarkan dan menghargai pendapat teman", "Tidak memberi kesempatan teman berbicara", "Marah jika pendapat berbeda"],
+        answer: 1,
+        explanation: "Musyawarah berarti mendengarkan pendapat orang lain dan menghargai keputusan bersama."
+      },
+      {
+        category: "Sila Kelima",
+        q: "Apa lambang sila kelima Pancasila?",
+        options: ["Rantai", "Kepala banteng", "Padi dan kapas", "Bintang"],
+        answer: 2,
+        explanation: "Sila kelima, Keadilan Sosial bagi Seluruh Rakyat Indonesia, dilambangkan dengan padi dan kapas."
+      },
+      {
+        category: "Sila Kelima",
+        q: "Saat piket kelas, beberapa siswa tidak mau membantu. Sikap yang tepat adalah ...",
+        options: ["Membiarkan kelas kotor", "Membagi tugas secara adil dan bekerja sama", "Menyuruh satu teman mengerjakan semuanya", "Pulang lebih dulu"],
+        answer: 1,
+        explanation: "Membagi tugas secara adil dan bekerja sama mencerminkan keadilan serta gotong royong."
+      }
+    ];
+
+    let current = 0;
+    let score = 0;
+    let correct = 0;
+    let selectedAnswers = [];
+
+    const $ = (id) => document.getElementById(id);
+    const welcome = $("welcome");
+    const quiz = $("quiz");
+    const result = $("result");
+
+    function startQuiz() {
+      current = 0;
+      score = 0;
+      correct = 0;
+      selectedAnswers = [];
+      $("score").textContent = "0";
+      welcome.classList.add("hidden");
+      result.classList.add("hidden");
+      quiz.classList.remove("hidden");
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderQuestion() {
+      const item = questions[current];
+      $("counter").textContent = `Soal ${current + 1} dari ${questions.length}`;
+      $("progress").style.width = `${(current / questions.length) * 100}%`;
+      $("category").textContent = item.category;
+      $("question").textContent = item.q;
+      $("feedback").className = "feedback hidden";
+      $("feedback").textContent = "";
+      $("nextBtn").classList.add("hidden");
+
+      const letters = ["A", "B", "C", "D"];
+      const answers = $("answers");
+      answers.innerHTML = "";
+
+      item.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.className = "answer";
+        button.type = "button";
+        button.innerHTML = `<span class="letter">${letters[index]}</span><span>${option}</span>`;
+        button.addEventListener("click", () => chooseAnswer(index));
+        answers.appendChild(button);
+      });
+    }
+
+    function chooseAnswer(index) {
+      const item = questions[current];
+      const buttons = [...$("answers").querySelectorAll("button")];
+      if (buttons.some(button => button.disabled)) return;
+
+      const isCorrect = index === item.answer;
+      selectedAnswers[current] = index;
+      buttons.forEach((button, i) => {
+        button.disabled = true;
+        if (i === item.answer) button.classList.add("correct");
+        if (i === index && !isCorrect) button.classList.add("wrong");
+      });
+
+      if (isCorrect) {
+        correct++;
+        score = Math.round((correct / questions.length) * 100);
+        $("score").textContent = score;
+      }
+
+      const feedback = $("feedback");
+      feedback.className = `feedback ${isCorrect ? "good" : "bad"}`;
+      feedback.innerHTML = `<strong>${isCorrect ? "🎉 Hebat! Jawaban kamu benar!" : "🌱 Belum tepat, yuk belajar lagi!"}</strong><small>${item.explanation}</small>`;
+      $("nextBtn").textContent = current === questions.length - 1 ? "Lihat Hasil 🏆" : "Soal Berikutnya →";
+      $("nextBtn").classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+      current++;
+      if (current < questions.length) {
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      quiz.classList.add("hidden");
+      result.classList.remove("hidden");
+      $("progress").style.width = "100%";
+      const finalScore = Math.round((correct / questions.length) * 100);
+      $("finalScore").textContent = finalScore;
+      $("correctCount").textContent = correct;
+
+      let medal = "🌱";
+      let message = "Terus semangat belajar nilai-nilai Pancasila, ya!";
+      if (finalScore >= 90) {
+        medal = "🏆";
+        message = "Luar biasa! Kamu hebat dan sudah mengenal nilai-nilai Pancasila!";
+      } else if (finalScore >= 70) {
+        medal = "🥇";
+        message = "Bagus sekali! Kamu sudah memahami banyak nilai Pancasila.";
+      } else if (finalScore >= 50) {
+        medal = "🌟";
+        message = "Usaha yang bagus! Yuk, pelajari lagi dan coba kembali.";
+      }
+      $("medal").textContent = medal;
+      $("resultMessage").textContent = message;
+
+      const reviewList = $("reviewList");
+      reviewList.innerHTML = "";
+      questions.forEach((item, i) => {
+        const chosen = selectedAnswers[i];
+        const passed = chosen === item.answer;
+        const div = document.createElement("div");
+        div.className = "review-item";
+        div.innerHTML = `<strong>${i + 1}. ${item.q}</strong><span style="color:${passed ? "#43834a" : "#b34d4d"}">${passed ? "✓ Benar" : "✗ Jawaban benar: " + item.options[item.answer]}</span><br><span style="color:#8b7665">${item.explanation}</span>`;
+        reviewList.appendChild(div);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    $("startBtn").addEventListener("click", startQuiz);
+    $("nextBtn").addEventListener("click", nextQuestion);
+    $("restartBtn").addEventListener("click", startQuiz);
+    $("reviewBtn").addEventListener("click", () => {
+      $("review").classList.toggle("hidden");
+      $("reviewBtn").textContent = $("review").classList.contains("hidden") ? "Lihat Pembahasan" : "Tutup Pembahasan";
+    });
+  </script>
+</body>
+</html>
